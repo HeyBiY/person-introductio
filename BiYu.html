@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-CN" x-data="appState()" :class="{ 'dark': darkMode }" xmlns:x-transition="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bi Yu | Full-Stack Developer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: '#3b82f6',
+            darkBg: '#0f172a',
+            darkCard: '#1e293b'
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['Fira Code', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    [x-cloak] { display: none !important; }
+    .glass { @apply bg-white/70 dark:bg-darkCard/70 backdrop-blur-md border border-white/20 dark:border-slate-700/50; }
+    body { transition: background-color 0.3s ease; }
+  </style>
+</head>
+<body class="bg-slate-50 dark:bg-darkBg text-slate-900 dark:text-slate-100 font-sans antialiased selection:bg-primary selection:text-white">
+
+<nav class="fixed w-full z-50 glass shadow-sm">
+  <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+    <div class="text-xl font-extrabold tracking-tight text-primary">BI YU<span class="text-slate-400">.dev</span></div>
+
+    <div class="flex items-center space-x-6">
+      <button @click="toggleLang()" class="text-sm font-medium hover:text-primary transition-colors">
+        <span x-text="lang === 'zh' ? 'EN' : '中'"></span>
+      </button>
+
+      <button @click="darkMode = !darkMode" class="p-2 rounded-full hover:bg-slate-200 dark:hover:bg-slate-800 transition-all">
+        <template x-if="!darkMode">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+        </template>
+        <template x-if="darkMode">
+          <svg class="w-5 h-5 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+        </template>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<section class="relative pt-32 pb-20 px-6 overflow-hidden">
+  <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full -z-10 opacity-30">
+    <div class="absolute top-10 left-1/4 w-72 h-72 bg-primary rounded-full blur-[120px]"></div>
+    <div class="absolute bottom-10 right-1/4 w-72 h-72 bg-purple-500 rounded-full blur-[120px]"></div>
+  </div>
+
+  <div class="max-w-4xl mx-auto text-center" data-aos="fade-up">
+    <h1 class="text-5xl md:text-7xl font-extrabold mb-6 tracking-tight">
+      <span x-text="t.heroTitle"></span>
+      <span class="bg-gradient-to-r from-primary to-purple-500 bg-clip-text text-transparent"x-text="t.heroName"></span>
+    </h1>
+    <p class="text-lg md:text-xl text-slate-600 dark:text-slate-400 mb-10 leading-relaxed font-light" x-text="t.heroSubtitle"></p>
+    <div class="flex justify-center space-x-4">
+      <a href="#projects" class="px-8 py-3 bg-primary text-white rounded-full font-semibold hover:shadow-lg hover:shadow-primary/30 transition-all transform hover:-translate-y-1" x-text="t.viewWork"></a>
+      <button @click="contactModal = true" class="px-8 py-3 glass rounded-full font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition-all" x-text="t.contactMe"></button>
+    </div>
+  </div>
+</section>
+
+<section class="py-20 px-6 max-w-6xl mx-auto">
+  <h2 class="text-3xl font-bold mb-12 text-center" x-text="t.techStack" data-aos="fade-up"></h2>
+  <div class="grid grid-cols-2 md:grid-cols-5 lg:grid-cols-7 gap-6" data-aos="fade-up" data-aos-delay="100">
+    <template x-for="skill in skills" :key="skill.name">
+      <div class="glass p-6 rounded-xl flex flex-col items-center justify-center space-y-3 hover:border-primary/50 transition-all transform hover:-translate-y-1 group">
+        <img :src="skill.icon" :alt="skill.name" class="w-10 h-10 object-contain shadow-sm group-hover:scale-110 transition-transform">
+        <span class="font-mono text-sm font-semibold text-slate-600 dark:text-slate-400" x-text="skill.name"></span>
+      </div>
+    </template>
+  </div>
+</section>
+
+<section id="projects" class="py-20 px-6 max-w-6xl mx-auto">
+  <div class="flex justify-between items-end mb-12" data-aos="fade-right">
+    <div>
+      <h2 class="text-3xl font-bold mb-2" x-text="t.projects"></h2>
+      <p class="text-slate-500" x-text="t.projectSub"></p>
+    </div>
+  </div>
+
+  <div class="grid md:grid-cols-2 gap-8">
+    <template x-for="(project, index) in projects" :key="index">
+      <div class="glass rounded-2xl overflow-hidden group cursor-pointer" data-aos="zoom-in" :data-aos-delay="index * 100">
+        <div class="h-48 relative overflow-hidden">
+          <img :src="project.img"
+               :alt="project.titleZh"
+               class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+
+          <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/40 backdrop-blur-sm">
+            <span class="px-4 py-2 bg-white text-black rounded-full text-sm font-bold">查看项目</span>
+          </div>
+        </div>
+        <div class="p-6">
+          <h3 class="text-xl font-bold mb-2" x-text="lang === 'zh' ? project.titleZh : project.titleEn"></h3>
+          <p class="text-slate-600 dark:text-slate-400 text-sm mb-4" x-text="lang === 'zh' ? project.descZh : project.descEn"></p>
+          <div class="flex flex-wrap gap-2">
+            <template x-for="tag in project.tags">
+              <span class="text-[10px] px-2 py-1 rounded-md bg-primary/10 text-primary font-bold uppercase tracking-wider" x-text="tag"></span>
+            </template>
+          </div>
+        </div>
+      </div>
+    </template>
+  </div>
+</section>
+
+<section class="py-20 px-6 max-w-4xl mx-auto text-center" data-aos="fade-up">
+  <div class="glass p-12 rounded-[2rem] relative overflow-hidden">
+    <div class="absolute -top-24 -right-24 w-64 h-64 bg-primary/10 rounded-full blur-3xl"></div>
+    <h2 class="text-3xl font-bold mb-6" x-text="lang === 'zh' ? '准备好开始新项目了吗？' : 'Ready to start a project?'"></h2>
+    <p class="text-slate-600 dark:text-slate-400 mb-10" x-text="lang === 'zh' ? '我一直在寻找有趣的机会，欢迎随时与我联系。' : 'I am always looking for interesting opportunities. Feel free to reach out.'"></p>
+    <button @click="contactModal = true" class="px-10 py-4 bg-primary text-white rounded-full font-bold shadow-xl shadow-primary/20 hover:scale-105 transition-transform" x-text="t.contactMe"></button>
+  </div>
+</section>
+
+<footer class="py-20 border-t border-slate-200 dark:border-slate-800 text-center">
+  <p class="text-slate-500 text-sm">© 2026 Bi Yu. Built with Tech & Soul.</p>
+</footer>
+
+<div x-show="contactModal"
+     x-transition:enter="transition ease-out duration-300"
+     x-transition:enter-start="opacity-0"
+     x-transition:enter-end="opacity-100"
+     x-transition:leave="transition ease-in duration-200"
+     x-transition:leave-start="opacity-100"
+     x-transition:leave-end="opacity-0"
+     class="fixed inset-0 z-[60] flex items-center justify-center p-6 bg-black/50 backdrop-blur-sm" x-cloak>
+
+  <div @click.away="contactModal = false"
+       class="glass bg-white/90 dark:bg-darkCard/70 w-full max-w-md rounded-3xl p-8 shadow-2xl transform transition-all">
+    <div class="flex justify-between items-center mb-6">
+      <h3 class="text-2xl font-bold" x-text="t.contactMe"></h3>
+      <button @click="contactModal = false" class="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+      </button>
+    </div>
+
+    <div class="space-y-4">
+      <a href="https://email.163.com/" target="_blank" class="flex items-center p-4 rounded-2xl bg-red-500/5 hover:bg-red-500/10 border border-red-500/10 transition-colors group">
+        <div class="w-12 h-12 rounded-xl bg-red-500/20 flex items-center justify-center text-red-600 mr-4">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+        </div>
+        <div>
+          <p class="text-sm text-red-600/70 font-medium" x-text="lang === 'zh' ? '电子邮件' : 'Email'"></p>
+          <p class="font-semibold text-slate-700 dark:text-slate-200">xiaoby88@163.com</p>
+        </div>
+      </a>
+
+      <a href="#" target="_blank" class="flex items-center p-4 rounded-2xl bg-slate-900/5 dark:bg-white/5 hover:bg-slate-900/10 dark:hover:bg-white/10 border border-slate-900/10 dark:border-white/10 transition-colors cursor-pointer group">
+        <div class="w-12 h-12 rounded-xl bg-slate-900/10 dark:bg-white/10 flex items-center justify-center text-slate-800 dark:text-white mr-4">
+          <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.17-2.89-.6-4.13-1.42-.14-.09-.27-.19-.4-.29a8.56 8.56 0 0 1-.22 4.75c-.81 2.14-2.48 3.96-4.57 4.98-2.12 1.05-4.66 1.25-6.9 0a8.561 8.561 0 0 1-4.75-7.7c.01-2.31 1.05-4.57 2.87-6.04 1.83-1.48 4.26-2.01 6.57-1.43V6.9a4.54 4.54 0 0 0-3.32 4.3c-.01.99.34 2 1 2.77.67.78 1.67 1.25 2.69 1.26 1.03-.01 2.05-.48 2.73-1.28.66-.78 1-1.8 1-2.82V0l.01.02z"/></svg>
+        </div>
+        <div>
+          <p class="text-sm text-slate-500 font-medium" x-text="lang === 'zh' ? '抖音' : 'Tiktok'"></p>
+          <p class="font-semibold text-slate-700 dark:text-slate-200">AYu</p>
+        </div>
+      </a>
+
+      <a href="https://gitee.com/a_Biyu" target="_blank" class="flex items-center p-4 rounded-2xl bg-orange-600/5 hover:bg-orange-600/10 border border-orange-600/10 transition-colors cursor-pointer group">
+        <div class="w-12 h-12 rounded-xl bg-orange-600/20 flex items-center justify-center text-orange-600 mr-4">
+          <span class="text-xl font-black italic">G</span>
+        </div>
+        <div>
+          <p class="text-sm text-orange-600/70 font-medium">Gitee</p>
+          <p class="font-semibold text-slate-700 dark:text-slate-200 text-xs sm:text-base">gitee.com/a_Biyu</p>
+        </div>
+      </a>
+
+      <a href="https://github.com/BiYuGit" target="_blank"  class="flex items-center p-4 rounded-2xl bg-indigo-600/5 hover:bg-indigo-600/10 border border-indigo-600/10 transition-colors cursor-pointer group">
+        <div class="w-12 h-12 rounded-xl bg-indigo-600/20 flex items-center justify-center text-indigo-600 mr-4">
+          <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.011-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.43.372.823 1.102.823 2.222 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.627-5.373-12-12-12"/></svg>
+        </div>
+        <div>
+          <p class="text-sm text-indigo-600/70 font-medium">GitHub</p>
+          <p class="font-semibold text-slate-700 dark:text-slate-200 text-xs sm:text-base">github.com/BiYuGit</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+  function appState() {
+    return {
+      contactModal: false, // 控制弹窗显示
+      darkMode: window.matchMedia('(prefers-color-scheme: dark)').matches,
+      lang: 'zh',
+      skills: [
+        { name: 'HTML5', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg' },
+        { name: 'JavaScript', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg' },
+        { name: 'TypeScript', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg' },
+        { name: 'Vue.js', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vuejs/vuejs-original.svg' },
+        { name: 'React', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg' },
+        { name: 'uni-app', icon: 'https://qiniu-web-assets.dcloud.net.cn/unidoc/zh/icon.png' },
+        { name: 'Flutter', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flutter/flutter-original.svg' },
+        { name: '微信小程序', icon: 'https://res.wx.qq.com/a/wx_fed/assets/res/OTE0YTAw.png' },
+        { name: 'MySQL', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg' },
+        // { name: 'PHP', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg' },
+        { name: 'ThinkPHP', icon: 'https://www.thinkphp.cn/favicon.ico' },
+        { name: 'Node.js', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg' },
+        { name: 'Go', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/go/go-original.svg' },
+        { name: '更多...', icon: 'https://www.svgrepo.com/show/511076/more-horizontal.svg' }
+      ],
+      projects: [
+        {
+          titleZh: 'xx - 新能源自行车/汽车充电小程序',
+          titleEn: 'xx - New Energy Bicycle/Car Charging Mini Program',
+          descZh: '原生开发的微信小程序，集成高德地图 API 实现精准站点搜索，支持实时状态,记录查询及支付流程。',
+          descEn: 'Native developed WeChat mini program, integrated with Gaode Map API to achieve precise site search, supporting real-time status, recording queries and payment processes.',
+          tags: ['Wechat', 'ThinkPHP', 'Go', 'Map API'],
+          img: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=800&q=80',
+          link: '#' // 预留项目链接
+        },
+        {
+          titleZh: 'xx后台管理 - 企业级后台系统',
+          titleEn: 'xx Backend Management - Enterprise level Backend System',
+          descZh: '面向 B 端的超大规模物联网管理平台，支持千万级充电记录的高效索引与数据可视化大屏展示。',
+          descEn: 'Enterprise IoT platform supporting high-concurrency indexing for 10M+ records and data visualization.',
+          tags: ['Vue 3', 'TypeScript', 'MySQL', 'Go', 'Redis'],
+          img: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800&q=80',
+          link: '#'
+        },
+        {
+          titleZh: '某xx后台管理 - 政府级后台系统',
+          titleEn: 'xx - Government level Backend System',
+          descZh: '面向 B/C 端的政府内部协作平台。',
+          descEn: 'A government internal collaboration platform for B/C end.',
+          tags: ['Vue 3', 'TypeScript', 'Kingbase', 'Go'],
+          img: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80',
+          link: '#'
+        },
+        {
+          titleZh: '更多...',
+          titleEn: 'More...',
+          descZh: '更多...',
+          descEn: 'More...',
+          tags: ['More...'],
+          img: 'https://images.unsplash.com/photo-1547658719-da2b51169166?w=800&q=80',
+          link: '#'
+        }
+      ],
+      translations: {
+        zh: {
+          heroTitle: '你好，我是',
+          heroName: 'Bi Yu',
+          heroSubtitle: '全栈开发工程师 / 设计爱好者。专注于构建高性能、体验极致的 Web 应用。',
+          viewWork: '查看作品',
+          contactMe: '联系我',
+          techStack: '技术栈',
+          projects: '精选项目',
+          projectSub: '在这里展示我近期的一些开源项目和商业作品。'
+        },
+        en: {
+          heroTitle: "Hi, I'm ",
+          heroName: 'Bi Yu',
+          heroSubtitle: 'Full-stack Engineer / Design enthusiast. Focusing on building high-performance Web apps.',
+          viewWork: 'View Projects',
+          contactMe: 'Contact',
+          techStack: 'Tech Stack',
+          projects: 'Featured Projects',
+          projectSub: 'A collection of my recent open-source and commercial works.'
+        }
+      },
+      get t() {
+        return this.translations[this.lang];
+      },
+      toggleLang() {
+        this.lang = this.lang === 'zh' ? 'en' : 'zh';
+      },
+      init() {
+        AOS.init({ duration: 800, once: true });
+
+        // 监听系统主题变化
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
+          this.darkMode = e.matches;
+        });
+      }
+    }
+  }
+</script>
+</body>
+</html>
